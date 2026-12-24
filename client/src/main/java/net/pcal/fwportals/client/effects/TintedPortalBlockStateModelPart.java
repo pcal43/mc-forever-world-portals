@@ -59,8 +59,10 @@ final class TintedPortalBlockStateModelPart implements BlockStateModelPart {
                 sprite,
                 materialInfo.layer(),
                 materialInfo.itemRenderType(),
+                materialInfo.itemGlintRenderType(),
+                materialInfo.itemGlintSpecialRenderType(),
                 0,
-                materialInfo.shade(),
+                materialInfo.shadeDirectionOverride(),
                 materialInfo.lightEmission()
         );
         return new BakedQuad(

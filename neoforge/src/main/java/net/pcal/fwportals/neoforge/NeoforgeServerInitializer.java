@@ -23,7 +23,9 @@ public class NeoforgeServerInitializer {
         NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) ->
                 event.addListener(
                         ATTUNEMENTS_RELOAD_ID,
-                        CommonService.getInstance().attunementRegistry().createReloadListener(event.getRegistryAccess())
+                        CommonService.getInstance().attunementRegistry().createReloadListener(
+                                event.getServerResources().getRegistryLookup()
+                        )
                 ));
         NeoForge.EVENT_BUS.addListener((ServerStartingEvent event) ->
                 CommonService.getInstance().onServerStarting(event.getServer()));
