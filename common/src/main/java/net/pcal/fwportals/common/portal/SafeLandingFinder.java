@@ -40,7 +40,7 @@ public final class SafeLandingFinder {
         BlockState headState = projectedState(level, layout, frameState, portalState, headPos);
         BlockState floorState = projectedState(level, layout, frameState, portalState, floorPos);
 
-        if (!floorState.blocksMotion() || !floorState.isFaceSturdy(level, floorPos, Direction.UP)) {
+        if (!floorState.isSolid() || !floorState.isFaceSturdy(level, floorPos, Direction.UP)) {
             return FailureReason.BLOCKED;
         }
 

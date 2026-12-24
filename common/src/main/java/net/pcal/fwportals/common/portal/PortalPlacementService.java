@@ -282,7 +282,7 @@ public final class PortalPlacementService {
                 && !isPortalState(state)
                 && !isHazardous(state)
                 && !(state.getBlock() instanceof FallingBlock)
-                && state.blocksMotion()
+                && state.isSolid()
                 && state.isFaceSturdy(level, pos, Direction.UP);
     }
 

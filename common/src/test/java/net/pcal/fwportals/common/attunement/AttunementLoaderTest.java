@@ -329,7 +329,7 @@ class AttunementLoaderTest {
 
     private static HolderLookup.Provider registryLookup() {
         TestBootstrap.ensureBootstrapped();
-        return VanillaRegistries.createLookup();
+        return VanillaRegistries.createWorldLookup();
     }
 
     private static AttunementLoader.ResourceSource source(String namespace, String sourcePackId, int packPriority, String contents) {
