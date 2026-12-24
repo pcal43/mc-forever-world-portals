@@ -11,9 +11,22 @@ ext {
 }
 
 subprojects {
+	// Ensure module jars share the mod coordinates and configured Java toolchain.
+	version = project.mod_version
+	group = project.maven_group
+
+	plugins.withId('java') {
+		java {
+			toolchain {
+				languageVersion = JavaLanguageVersion.of(project.java_version as Integer)
+			}
+			withSourcesJar()
+		}
+	}
+
 	tasks.withType(JavaCompile).configureEach {
 		it.options.release = project.java_version as Integer
-		options.encoding = "UTF-8"
+		it.options.encoding = "UTF-8"
 	}
 }
 
